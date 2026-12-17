@@ -31,7 +31,9 @@ Provider e API de citações) e transforma-o numa app multi-utilizador:
 A arquitetura separa **serviços → repositórios → providers → ecrãs/widgets**, e as regras de
 segurança do Firestore e do Storage garantem que cada utilizador só acede aos seus dados.
 
-**Capturas de ecrã:** 
+**Capturas de ecrã:**
+
+
 <img width="292" height="642" alt="image" src="https://github.com/user-attachments/assets/e1690e66-8e87-4d64-a66d-00c13543ee85" />
 <img width="295" height="635" alt="image" src="https://github.com/user-attachments/assets/6668cd93-415c-444d-a289-8b7fae50d25c" />
 <img width="281" height="641" alt="image" src="https://github.com/user-attachments/assets/357e2e0c-2f89-4369-8170-f8eb97fa9a71" />
