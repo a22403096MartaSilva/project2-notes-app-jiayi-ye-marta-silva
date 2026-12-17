@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// Regras do Cloud Firestore — Notas de Estudo (Projeto 2)
+// Cada utilizador só consegue ler e escrever dentro de users/{o seu uid}.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isValidNote(note) {
+      return note.keys().hasAll(['title', 'titleLower', 'content', 'category', 'tags', 'imageUrls', 'locked'])
+        && note.title is string && note.title.size() >= 1 && note.title.size() <= 80
+        && note.titleLower is string
+        && note.content is string && note.content.size() >= 1 && note.content.size() <= 20000
+        && note.category is string && note.category.size() >= 1 && note.category.size() <= 30
+        && note.tags is list && note.tags.size() <= 10
+        && note.imageUrls is list && note.imageUrls.size() <= 6
+        && note.locked is bool;
+    }
+
+    // Perfil
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly([
+             'displayName', 'email', 'photoUrl', 'providers',
+             'noteCount', 'loginCount', 'createdAt', 'lastLoginAt'])
+        && (!('noteCount' in request.resource.data) || request.resource.data.noteCount is number);
+      allow delete: if false;
+
+      // Notas
+      match /notes/{noteId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidNote(request.resource.data);
+      }
+
+      // Preferências
+      match /settings/{settingId} {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId)
+          && request.resource.data.keys().hasOnly(['themeMode', 'showDailyQuote', 'sortOrder']);
+      }
+    }
+
+    // Tudo o resto (incluindo a coleção "notes" antiga do Projeto 1) fica bloqueado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
