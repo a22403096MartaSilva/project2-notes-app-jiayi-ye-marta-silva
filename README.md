@@ -31,11 +31,17 @@ Provider e API de citações) e transforma-o numa app multi-utilizador:
 A arquitetura separa **serviços → repositórios → providers → ecrãs/widgets**, e as regras de
 segurança do Firestore e do Storage garantem que cada utilizador só acede aos seus dados.
 
-**Vídeo de demonstração:** _(adicionar link)_
+**Capturas de ecrã:** 
+<img width="292" height="642" alt="image" src="https://github.com/user-attachments/assets/e1690e66-8e87-4d64-a66d-00c13543ee85" />
+<img width="295" height="635" alt="image" src="https://github.com/user-attachments/assets/6668cd93-415c-444d-a289-8b7fae50d25c" />
+<img width="281" height="641" alt="image" src="https://github.com/user-attachments/assets/357e2e0c-2f89-4369-8170-f8eb97fa9a71" />
+<img width="283" height="642" alt="image" src="https://github.com/user-attachments/assets/69f18912-c4de-4e32-9bad-01c988e28a0c" />
+<img width="292" height="651" alt="image" src="https://github.com/user-attachments/assets/fb789c0d-1b51-4a3c-9145-4761cb334aa4" />
+<img width="280" height="636" alt="image" src="https://github.com/user-attachments/assets/dacd851a-0401-4b4d-9c18-229ae3d8071b" />
+<img width="285" height="635" alt="image" src="https://github.com/user-attachments/assets/4b079fea-fcf4-4ea2-9f6b-203a892faa7b" />
+<img width="282" height="636" alt="image" src="https://github.com/user-attachments/assets/ef2025da-dfbc-4ee1-8bc0-d9d4b38446ad" />
+<img width="297" height="642" alt="image" src="https://github.com/user-attachments/assets/f0d86054-27e3-4a66-9150-9683a81b157d" />
 
-**Capturas de ecrã:** _(adicionar 6–10 imagens em `docs/screenshots/`)_
-Sugestão: login, registo, lista, editor com imagens, detalhe com Markdown, nota protegida,
-explorar citações, perfil, definições, modo escuro.
 
 ## 2. Funcionalidades
 
